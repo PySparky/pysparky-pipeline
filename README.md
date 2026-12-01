@@ -12,8 +12,9 @@ dependency graph, `ColumnPipeline`, and `DataFramePipeline`. The
 the [graph model](docs/graph-model.md) describes dependency semantics;
 [`ColumnPipeline`](docs/column-pipeline.md) documents native Spark column
 composition; [`DataFramePipeline`](docs/dataframe-pipeline.md) documents
-driver-side DataFrame composition; the full [design handoff](handoff.md)
-describes the product contract.
+driver-side DataFrame composition; [graph inspection](docs/inspection.md)
+documents lineage and deterministic exports. The full
+[design handoff](handoff.md) describes the product contract.
 
 The base distribution does not require PySpark. The optional `spark` extra
 currently pins the tested PySpark 3.5.8 runtime for local development. Managed

@@ -10,3 +10,5 @@ All notable changes to PySparky Pipeline will be recorded here.
 - Add `ColumnPipeline` with lazy `withColumns` generation and output pruning.
 - Add `DataFramePipeline` with selected execution, validated external inputs,
   default handling, shared upstream object reuse, and chained node errors.
+- Add metadata-only pipeline inspection, declared lineage, deterministic
+  versioned JSON, and Mermaid exports.

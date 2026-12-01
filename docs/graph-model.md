@@ -45,6 +45,12 @@ These operations inspect metadata only. They do not call user functions, import
 PySpark, construct a `SparkSession`, or trigger Spark actions. The graph's node
 metadata and returned graph collections are immutable.
 
+Both pipeline APIs expose this metadata through `execution_order`,
+`required_inputs`, and `lineage`. Their `describe`, `to_dict`, `to_json`, and
+`to_mermaid` methods use the same graph contract without evaluating a node.
+See [`inspection.md`](inspection.md) for return shapes and the versioned export
+schema.
+
 ## Errors
 
 Graph construction raises `DuplicateNodeError` for duplicate names,

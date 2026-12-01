@@ -23,8 +23,8 @@ Quality dependency is introduced.
 | PIPE-001 | Package metadata, source layout, toolchain, lock, clean import test, pinned CI, and MIT artifact gate | Workspace audit and shared workflows | Complete; merged to `main` at `a2c83e8` |
 | PIPE-002 | Shared immutable node model, function signature validation, graph construction, dependency resolution, cycle detection, pruning, and pure unit tests | PIPE-001 | Complete; merged to `main` at `1b99eea` |
 | PIPE-003 | `ColumnPipeline`, public Spark Column behavior, dependency-level `withColumns` grouping, output and collision semantics, local Spark tests | PIPE-002 | Complete; merged to `main` at `9ce8b03` |
-| PIPE-004 | `DataFramePipeline`, external inputs/default precedence, selected execution, object reuse, error chaining, local Spark tests | PIPE-002 | In progress; issue #9 |
-| PIPE-005 | Inspection, lineage, deterministic versioned JSON, Mermaid export, and composed-pipeline coverage | PIPE-003, PIPE-004 | Planned |
+| PIPE-004 | `DataFramePipeline`, external inputs/default precedence, selected execution, object reuse, error chaining, local Spark tests | PIPE-002 | Complete; merged to `main` at `8d9b072` |
+| PIPE-005 | Inspection, lineage, deterministic versioned JSON, Mermaid export, and composed-pipeline coverage | PIPE-003, PIPE-004 | In progress; issue #11 |
 | PIPE-006 | Examples, user docs, reproducible benchmarks, supported runtime matrix, clean wheel checks, and release evidence | PIPE-005 | Planned |
 
 PIPE-003 and PIPE-004 proceed independently after the shared graph contract
@@ -53,7 +53,8 @@ keeps registered callables separate from execution. PIPE-003 and PIPE-004 add
 the `ColumnPipeline` and `DataFramePipeline` APIs; their execution and
 side-effect boundaries are documented in
 [`column-pipeline.md`](column-pipeline.md) and
-[`dataframe-pipeline.md`](dataframe-pipeline.md).
+[`dataframe-pipeline.md`](dataframe-pipeline.md). PIPE-005 adds metadata-only
+inspection and export methods described in [`inspection.md`](inspection.md).
 
 The original README image remains excluded from the MIT license scope until
 source and rights are confirmed. No package release or tag is part of PIPE-001.
