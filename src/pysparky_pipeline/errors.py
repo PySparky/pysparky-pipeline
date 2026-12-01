@@ -23,3 +23,19 @@ class UnknownNodeError(PipelineError):
 
 class UnknownOutputError(UnknownNodeError):
     """Raised when a requested graph output is not registered."""
+
+
+class MissingDependencyError(PipelineError):
+    """Raised when a required external input column is missing."""
+
+
+class InvalidNodeOutputError(PipelineError):
+    """Raised when a node returns an object of the wrong type."""
+
+
+class ColumnConflictError(PipelineError):
+    """Raised when a source, dependency, or output column name is ambiguous."""
+
+
+class NodeExecutionError(PipelineError):
+    """Raised when a node function fails while building its expression."""

@@ -38,6 +38,7 @@ def test_registered_dependency_takes_precedence_over_a_default() -> None:
 
     assert graph.get_node("derived").dependencies == ("source",)
     assert graph.get_node("derived").external_inputs == ()
+    assert graph.get_node("derived").defaulted_parameters == ("source",)
 
 
 def test_topological_levels_are_stable_and_independent_of_registration_order() -> None:

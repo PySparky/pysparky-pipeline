@@ -7,4 +7,5 @@ All notable changes to PySparky Pipeline will be recorded here.
 - Establish an independently installable MIT package foundation and CI.
 - Add an immutable shared graph with signature validation, deterministic
   dependency levels, traversal, and output pruning.
-- No `ColumnPipeline` or `DataFramePipeline` execution API is available yet.
+- Add `ColumnPipeline` with lazy `withColumns` generation and output pruning.
+- `DataFramePipeline` is still planned.

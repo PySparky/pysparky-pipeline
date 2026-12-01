@@ -30,6 +30,7 @@ def test_node_inspects_positional_and_keyword_only_parameters() -> None:
     assert node.external_inputs == ("scale",)
     assert node.required_inputs == ()
     assert node.optional_inputs == ("scale",)
+    assert node.defaulted_parameters == ("scale",)
 
 
 def test_node_marks_unregistered_required_and_defaulted_inputs() -> None:
@@ -41,6 +42,7 @@ def test_node_marks_unregistered_required_and_defaulted_inputs() -> None:
     assert node.external_inputs == ("required", "optional")
     assert node.required_inputs == ("required",)
     assert node.optional_inputs == ("optional",)
+    assert node.defaulted_parameters == ("optional",)
 
 
 @pytest.mark.parametrize(
