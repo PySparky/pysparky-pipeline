@@ -21,7 +21,7 @@ Quality dependency is introduced.
 | Task | Scope | Depends on | Status |
 | --- | --- | --- | --- |
 | PIPE-001 | Package metadata, source layout, toolchain, lock, clean import test, pinned CI, and MIT artifact gate | Workspace audit and shared workflows | Complete; merged to `main` at `a2c83e8` |
-| PIPE-002 | Shared immutable node model, function signature validation, graph construction, dependency resolution, cycle detection, pruning, and pure unit tests | PIPE-001 | In progress; issue #5 |
+| PIPE-002 | Shared immutable node model, function signature validation, graph construction, dependency resolution, cycle detection, pruning, and pure unit tests | PIPE-001 | Implemented in PR #6 |
 | PIPE-003 | `ColumnPipeline`, public Spark Column behavior, dependency-level `withColumns` grouping, output and collision semantics, local Spark tests | PIPE-002 | Planned |
 | PIPE-004 | `DataFramePipeline`, external inputs/default precedence, selected execution, object reuse, error chaining, local Spark tests | PIPE-002 | Planned |
 | PIPE-005 | Inspection, lineage, deterministic versioned JSON, Mermaid export, and composed-pipeline coverage | PIPE-003, PIPE-004 | Planned |
