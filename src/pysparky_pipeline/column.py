@@ -18,19 +18,16 @@ if TYPE_CHECKING:
     from pyspark.sql import DataFrame  # type: ignore[import-not-found]
 
 
-def _spark_api() -> tuple[type[Any], type[Any], Any]:
+def _spark_api() -> tuple[type[Any], type[Any], Any, Any]:
     try:
+        from pyspark.errors import AnalysisException  # type: ignore[import-not-found]
         from pyspark.sql import Column, DataFrame, functions  # type: ignore[import-not-found]
     except ImportError as error:
         raise ImportError(
             "ColumnPipeline.transform requires PySpark; install the optional "
             "'spark' extra or provide PySpark in the host runtime."
         ) from error
-    return Column, DataFrame, functions
-
-
-def _resolver_key(name: str, *, case_sensitive: bool) -> str:
-    return name if case_sensitive else name.casefold()
+    return Column, DataFrame, functions, AnalysisException
 
 
 def _quoted_column(name: str, functions: Any) -> Any:
@@ -67,7 +64,7 @@ class ColumnPipeline:
         outputs: Iterable[str] | None = None,
     ) -> DataFrame:
         """Return a lazy DataFrame with the selected derived columns appended."""
-        column_type, dataframe_type, functions = _spark_api()
+        column_type, dataframe_type, functions, analysis_exception = _spark_api()
         if not isinstance(dataframe, dataframe_type):
             raise TypeError("dataframe must be a pyspark.sql.DataFrame")
 
@@ -77,13 +74,12 @@ class ColumnPipeline:
 
         selected_graph = self._graph.prune(output_names)
         source_columns = tuple(dataframe.columns)
-        case_sensitive = (
-            dataframe.sparkSession.conf.get("spark.sql.caseSensitive").lower() == "true"
-        )
         self._validate_columns(
             selected_graph,
+            dataframe,
             source_columns,
-            case_sensitive=case_sensitive,
+            functions=functions,
+            analysis_exception=analysis_exception,
         )
 
         result = dataframe
@@ -136,47 +132,59 @@ class ColumnPipeline:
     def _validate_columns(
         self,
         graph: DependencyGraph,
+        dataframe: DataFrame,
         source_columns: tuple[str, ...],
         *,
-        case_sensitive: bool,
+        functions: Any,
+        analysis_exception: Any,
     ) -> None:
-        source_by_key: dict[str, str] = {}
-        for source_name in source_columns:
-            key = _resolver_key(source_name, case_sensitive=case_sensitive)
-            existing = source_by_key.get(key)
-            if existing is not None:
+        if source_columns:
+            try:
+                source_schema = dataframe.select(
+                    *(_quoted_column(name, functions) for name in source_columns)
+                ).schema
+                if len(source_schema.fields) != len(source_columns):
+                    raise ColumnConflictError(
+                        "Source columns could not be resolved unambiguously."
+                    )
+            except analysis_exception as error:
                 raise ColumnConflictError(
-                    f"Source columns '{existing}' and '{source_name}' are "
-                    "ambiguous under Spark's column resolver."
-                )
-            source_by_key[key] = source_name
+                    "Source columns are ambiguous under Spark's column resolver."
+                ) from error
 
-        derived_by_key: dict[str, str] = {}
-        for node_name in graph.node_names:
-            key = _resolver_key(node_name, case_sensitive=case_sensitive)
-            existing_derived = derived_by_key.get(key)
-            if existing_derived is not None:
-                raise ColumnConflictError(
-                    f"Derived columns '{existing_derived}' and '{node_name}' "
-                    "conflict under Spark's column resolver."
+        node_names = graph.node_names
+        if node_names:
+            try:
+                projected = dataframe.withColumns(
+                    {name: functions.lit(None) for name in node_names}
                 )
-            derived_by_key[key] = node_name
-            existing_source = source_by_key.get(key)
-            if existing_source is not None:
+                projected_column_count = len(projected.columns)
+            except analysis_exception as error:
                 raise ColumnConflictError(
-                    f"Derived column '{node_name}' conflicts with source column "
-                    f"'{existing_source}'."
+                    "Derived columns conflict under Spark's column resolver."
+                ) from error
+            expected_column_count = len(source_columns) + len(node_names)
+            if projected_column_count != expected_column_count:
+                raise ColumnConflictError(
+                    "A derived column conflicts with source column(s) or another "
+                    "derived column under Spark's column resolver."
                 )
 
         for input_name in graph.required_external_inputs:
-            key = _resolver_key(input_name, case_sensitive=case_sensitive)
-            derived_name = derived_by_key.get(key)
-            if derived_name is not None:
-                raise ColumnConflictError(
-                    f"External input '{input_name}' is ambiguous with derived "
-                    f"column '{derived_name}'."
-                )
-            if key not in source_by_key:
+            try:
+                input_schema = dataframe.select(
+                    _quoted_column(input_name, functions)
+                ).schema
+                if len(input_schema.fields) != 1:
+                    raise MissingDependencyError(
+                        f"Missing source column '{input_name}'."
+                    )
+            except analysis_exception as error:
+                error_class = error.getErrorClass()
+                if error_class is None or not error_class.startswith(
+                    "UNRESOLVED_COLUMN"
+                ):
+                    raise
                 requiring_nodes = tuple(
                     node.name
                     for node in graph.nodes
@@ -185,4 +193,4 @@ class ColumnPipeline:
                 nodes = ", ".join(repr(name) for name in requiring_nodes)
                 raise MissingDependencyError(
                     f"Missing source column '{input_name}' required by node(s) {nodes}."
-                )
+                ) from error

@@ -198,6 +198,42 @@ def test_case_insensitive_input_reference_matches_one_source_column(
     assert result.collect()[0]["derived"] == 5
 
 
+def test_unicode_output_collision_uses_spark_resolver_before_node_call(
+    spark: SparkSession,
+) -> None:
+    session = spark.newSession()
+    session.conf.set("spark.sql.caseSensitive", "false")
+    calls: list[bool] = []
+
+    def i(source: Column) -> Column:
+        calls.append(True)
+        return source + 1
+
+    dataframe = session.createDataFrame([(7, 3)], ["İ", "source"])
+    with pytest.raises(ColumnConflictError, match="conflicts"):
+        ColumnPipeline([i]).transform(dataframe)
+
+    assert calls == []
+
+
+def test_unicode_input_name_must_resolve_in_spark_analyzer(
+    spark: SparkSession,
+) -> None:
+    session = spark.newSession()
+    session.conf.set("spark.sql.caseSensitive", "false")
+    calls: list[bool] = []
+
+    def derived(i: Column) -> Column:
+        calls.append(True)
+        return i + 1
+
+    dataframe = session.createDataFrame([(7,)], ["İ"])
+    with pytest.raises(MissingDependencyError, match="Missing source column 'i'"):
+        ColumnPipeline([derived]).transform(dataframe)
+
+    assert calls == []
+
+
 def test_quoted_top_level_source_names_are_preserved(spark: SparkSession) -> None:
     def derived(source: Column) -> Column:
         return source + 1

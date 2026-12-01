@@ -32,10 +32,12 @@ pipeline rejects default parameters, positional-only parameters, `*args`, and
 
 ## Lazy planning
 
-The pipeline validates required source columns and selected output names before
-calling any selected node. Each selected function runs once on the driver to
-construct a `Column`; Spark evaluates the resulting plan only when the caller
-requests an action. The pipeline groups independent nodes into one
+The pipeline validates required source columns and selected output names with
+Spark's analyzer before calling any selected node. Its schema-only validation
+projections check the same name-resolution rules used by the Spark session;
+they do not run a distributed job. Each selected function runs once on the
+driver to construct a `Column`; Spark evaluates the returned plan only when the
+caller requests an action. The pipeline groups independent nodes into one
 [`DataFrame.withColumns`](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.withColumns.html)
 call per topological level. A node in a later level can refer to output columns
 created in earlier levels.
@@ -64,9 +66,9 @@ value that is not a PySpark `Column` raises `InvalidNodeOutputError`.
 - Column parameters address top-level names. Nested-field references and
   replacement policies are not supported.
 
-The Spark session's `spark.sql.caseSensitive` setting is used when checking
-source and output-name conflicts. `Column` expressions retain Spark's SQL NULL
-semantics; the pipeline does not fill or reinterpret NULL values.
+The Spark session's `spark.sql.caseSensitive` setting governs analyzer checks
+for source and output-name conflicts. `Column` expressions retain Spark's SQL
+NULL semantics; the pipeline does not fill or reinterpret NULL values.
 
 See [`graph-model.md`](graph-model.md) for dependency and pruning rules. Local
 Spark tests use synthetic data and do not connect to external services.
