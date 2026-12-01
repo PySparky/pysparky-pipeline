@@ -32,3 +32,7 @@ depends = ["lint", "format-check", "typecheck", "test"]
 
 [tasks.build]
 run = "uv build"
+
+[tasks.test-wheel]
+description = "Build and test the installed wheel with host-provided Spark"
+run = "bash scripts/check_installed_wheel.sh"

@@ -12,3 +12,6 @@ All notable changes to PySparky Pipeline will be recorded here.
   default handling, shared upstream object reuse, and chained node errors.
 - Add metadata-only pipeline inspection, declared lineage, deterministic
   versioned JSON, and Mermaid exports.
+- Add runnable synthetic examples, a reproducible overhead benchmark,
+  supported-runtime documentation, installed-wheel validation, and release
+  readiness guidance.

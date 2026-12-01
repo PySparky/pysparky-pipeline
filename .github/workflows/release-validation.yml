@@ -18,3 +18,25 @@ jobs:
          {"python":"3.11.18","java":"temurin-17.0.21.1+2","spark":"3.5.8"}]
       release_python_version: 3.11.18
       license_check_script: scripts/check_license_consistency.py
+
+  installed-wheel:
+    name: Test installed wheel with local Spark
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      SPARK_VERSION: 3.5.8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4
+        with:
+          version: 2026.11.14
+          install: false
+          working_directory: .
+      - name: Install pinned wheel-test toolchain
+        run: mise install python@3.11.18 java@temurin-17.0.21.1+2 uv@0.13.10
+      - name: Build and test the wheel in a clean environment
+        run: >-
+          mise exec python@3.11.18 java@temurin-17.0.21.1+2 uv@0.13.10 --
+          bash scripts/check_installed_wheel.sh
