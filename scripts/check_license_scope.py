@@ -1,13 +1,20 @@
-from pathlib import Path
 import sys
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = {
     "LICENSE": ("MIT License", "Permission is hereby granted, free of charge"),
-    "README.md": ("original PySparky README and handoff", "[LICENSE](LICENSE)", "excluded from this grant"),
+    "README.md": (
+        "original PySparky README and handoff",
+        "[LICENSE](LICENSE)",
+        "excluded from this grant",
+    ),
     "handoff.md": ("License original PySparky code and documentation under MIT",),
     "PROVENANCE.md": ("MIT grant", "image", "excluded"),
-    "THIRD-PARTY-NOTICES.md": ("user-attachments", "excluded from the MIT license scope"),
+    "THIRD-PARTY-NOTICES.md": (
+        "user-attachments",
+        "excluded from the MIT license scope",
+    ),
 }
 
 failures = []
@@ -16,7 +23,7 @@ for name, phrases in REQUIRED.items():
     if not path.is_file():
         failures.append(f"missing required file: {name}")
         continue
-    content = path.read_text(encoding="utf-8")
+    content = " ".join(path.read_text(encoding="utf-8").split())
     for phrase in phrases:
         if phrase not in content:
             failures.append(f"{name} is missing required license-scope text: {phrase}")
