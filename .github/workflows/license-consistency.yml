@@ -1,0 +1,30 @@
+name: License consistency
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  license:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4
+        with:
+          version: 2026.11.14
+          install: false
+          working_directory: .
+      - name: Install the pinned Python runtime
+        run: mise install "python@3.11.18"
+      - name: Check repository license scope
+        run: mise exec "python@3.11.18" -- python scripts/check_license_scope.py

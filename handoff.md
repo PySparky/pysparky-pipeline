@@ -790,7 +790,7 @@ uv build
 
 Do not introduce custom development tooling when standard tools are sufficient.
 
-Use a permissive open-source licence. Apache-2.0 is suggested, subject to maintainer approval.
+License original PySparky code and documentation under MIT. Record third-party material and its separate license in THIRD-PARTY-NOTICES.md; do not relicense material without established rights.
 
 ⸻
 
