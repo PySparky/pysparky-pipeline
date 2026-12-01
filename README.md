@@ -16,6 +16,15 @@ driver-side DataFrame composition; [graph inspection](docs/inspection.md)
 documents lineage and deterministic exports. The full
 [design handoff](handoff.md) describes the product contract.
 
+## Examples and release readiness
+
+Runnable synthetic-data examples live in [`examples/`](examples/). They cover
+column expressions, multi-input joins and aggregation, and composition between
+the two pipeline types. The [compatibility matrix](docs/compatibility.md) lists
+the tested tuples; [benchmark instructions](docs/benchmarks.md) describe the
+measured work and limits; the [release checklist](docs/release-checklist.md)
+records the artifact and PyPI ownership gates.
+
 The base distribution does not require PySpark. The optional `spark` extra
 currently pins the tested PySpark 3.5.8 runtime for local development. Managed
 Spark applications can provide their existing runtime without installing that
