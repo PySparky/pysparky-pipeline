@@ -5,4 +5,6 @@ All notable changes to PySparky Pipeline will be recorded here.
 ## Unreleased
 
 - Establish an independently installable MIT package foundation and CI.
-- No pipeline execution API is available yet.
+- Add an immutable shared graph with signature validation, deterministic
+  dependency levels, traversal, and output pruning.
+- No `ColumnPipeline` or `DataFramePipeline` execution API is available yet.
