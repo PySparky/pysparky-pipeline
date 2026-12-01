@@ -20,8 +20,8 @@ Quality dependency is introduced.
 
 | Task | Scope | Depends on | Status |
 | --- | --- | --- | --- |
-| PIPE-001 | Package metadata, source layout, toolchain, lock, clean import test, pinned CI, and MIT artifact gate | Workspace audit and shared workflows | Package foundation in progress |
-| PIPE-002 | Shared immutable node model, function signature validation, graph construction, dependency resolution, cycle detection, pruning, and pure unit tests | PIPE-001 | Next |
+| PIPE-001 | Package metadata, source layout, toolchain, lock, clean import test, pinned CI, and MIT artifact gate | Workspace audit and shared workflows | Complete; merged to `main` at `a2c83e8` |
+| PIPE-002 | Shared immutable node model, function signature validation, graph construction, dependency resolution, cycle detection, pruning, and pure unit tests | PIPE-001 | In progress; issue #5 |
 | PIPE-003 | `ColumnPipeline`, public Spark Column behavior, dependency-level `withColumns` grouping, output and collision semantics, local Spark tests | PIPE-002 | Planned |
 | PIPE-004 | `DataFramePipeline`, external inputs/default precedence, selected execution, object reuse, error chaining, local Spark tests | PIPE-002 | Planned |
 | PIPE-005 | Inspection, lineage, deterministic versioned JSON, Mermaid export, and composed-pipeline coverage | PIPE-003, PIPE-004 | Planned |
@@ -46,6 +46,11 @@ runtime dependency is PySpark, declared under the optional `spark` extra. Keep
 the implementation standard-library-first and avoid private Spark/JVM APIs,
 implicit sessions, hidden actions, cache behavior, external services, and
 third-party graph engines.
+
+PIPE-002 documents the internal graph contract in
+[`graph-model.md`](graph-model.md). It uses `graphlib.TopologicalSorter` and
+keeps registered callables separate from execution; no Spark pipeline API is
+implemented by that task.
 
 The original README image remains excluded from the MIT license scope until
 source and rights are confirmed. No package release or tag is part of PIPE-001.
