@@ -13,6 +13,7 @@ from pysparky_pipeline.errors import (
     NodeExecutionError,
 )
 from pysparky_pipeline.graph import DependencyGraph
+from pysparky_pipeline.inspection import _PipelineInspection
 
 if TYPE_CHECKING:
     from pyspark.sql import DataFrame  # type: ignore[import-not-found]
@@ -29,13 +30,15 @@ def _dataframe_type() -> type[Any]:
     return DataFrame
 
 
-class DataFramePipeline:
+class DataFramePipeline(_PipelineInspection):
     """Execute selected graph functions that return PySpark DataFrames.
 
     Registered functions are called on the driver in deterministic
     topological order. The pipeline itself does not schedule Spark jobs,
     create sessions, perform actions, or cache intermediate DataFrames.
     """
+
+    _pipeline_type = "dataframe"
 
     def __init__(self, functions: Iterable[Callable[..., object]]) -> None:
         self._graph = DependencyGraph(functions)

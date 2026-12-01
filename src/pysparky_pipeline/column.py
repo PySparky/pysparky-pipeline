@@ -14,6 +14,7 @@ from pysparky_pipeline.errors import (
     NodeExecutionError,
 )
 from pysparky_pipeline.graph import DependencyGraph
+from pysparky_pipeline.inspection import _PipelineInspection
 
 if TYPE_CHECKING:
     from pyspark.sql import DataFrame  # type: ignore[import-not-found]
@@ -36,13 +37,15 @@ def _quoted_column(name: str, functions: Any) -> Any:
     return functions.col(f"`{escaped_name}`")
 
 
-class ColumnPipeline:
+class ColumnPipeline(_PipelineInspection):
     """Build lazy DataFrame projections from functions returning Columns.
 
     Function names define output columns, and parameter names define source or
     derived-column dependencies. The pipeline stores graph metadata only; a
     Spark transformation is constructed when :meth:`transform` is called.
     """
+
+    _pipeline_type = "column"
 
     def __init__(self, functions: Iterable[Callable[..., object]]) -> None:
         self._graph = DependencyGraph(functions)
