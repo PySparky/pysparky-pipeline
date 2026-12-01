@@ -7,3 +7,7 @@ The MIT grant covers original PySparky code and documentation in this repository
 The handoff's former Apache-2.0 suggestion was replaced with the owner's current MIT direction. References to Apache Hamilton, Pipefunc, Apache Spark, Python graphlib, and other PySparky projects remain references for study; they are not code sources or required runtime dependencies.
 
 PIPE-001 establishes a package skeleton and release-artifact checks, not pipeline behavior. The new package and validation code is independently authored from the owner-approved specification. No handoff implementation examples, reference-project source, or the excluded image was copied into the package. No release has been published.
+
+The repository-level `AGENTS.md` was updated from PySparky issue #11 and the
+owner's one-board decision. This is original project guidance; no third-party
+policy text or implementation code was copied, and no license scope changed.

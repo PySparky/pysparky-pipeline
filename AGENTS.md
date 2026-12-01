@@ -5,6 +5,16 @@ workspace handoff before implementation. The handoff describes product intent;
 the implementation plan records the current ecosystem decisions and backlog
 status.
 
+## Shared project tracking
+
+Use the single organization-level GitHub Project **PySparky development** for
+planned work across all PySparky repositories. Keep issues in their owning
+repositories, add active work to the shared project, and do not create another
+organization, repository, team, or local Kanban board. Follow the
+[organization project-tracking policy](https://github.com/PySparky/.github/blob/main/CONTRIBUTING.md#project-tracking-and-recovery).
+For substantial work, use a private workspace `TASK.md` checklist; do not
+create remote issues for temporary steps.
+
 - Keep this package independent of PySparky core and Data Quality.
 - Use Python 3.10+, MIT for original work, mise for pinned tools, and uv for
   project environments, dependencies, builds, and lockfiles.
