@@ -7,17 +7,19 @@ constructs executable dependency graphs from ordinary Python functions.
 ## Project status
 
 This repository currently contains the design specification, package
-foundation, and shared Spark-independent dependency graph. The `ColumnPipeline`
-and `DataFramePipeline` execution APIs are not implemented, and the package is
-not available from PyPI yet.
+foundation, shared Spark-independent dependency graph, and `ColumnPipeline`.
+`DataFramePipeline` is still planned, and the package is not available from
+PyPI yet.
 The [implementation plan](docs/implementation-plan.md) records the staged
 work; the [graph model](docs/graph-model.md) describes the implemented graph
-contract; the full [design handoff](handoff.md) describes intended behavior.
+contract; [`ColumnPipeline`](docs/column-pipeline.md) documents native Spark
+column composition; the full [design handoff](handoff.md) describes intended
+behavior.
 
 The base distribution will not require PySpark. The optional `spark` extra
 currently pins the tested PySpark 3.5.8 runtime for local development. Managed
 Spark applications can provide their existing runtime without installing that
-extra. No package release or installation command is available yet.
+extra. No package release or PyPI installation command is available yet.
 
 ## License
 

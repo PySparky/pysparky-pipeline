@@ -21,8 +21,8 @@ Quality dependency is introduced.
 | Task | Scope | Depends on | Status |
 | --- | --- | --- | --- |
 | PIPE-001 | Package metadata, source layout, toolchain, lock, clean import test, pinned CI, and MIT artifact gate | Workspace audit and shared workflows | Complete; merged to `main` at `a2c83e8` |
-| PIPE-002 | Shared immutable node model, function signature validation, graph construction, dependency resolution, cycle detection, pruning, and pure unit tests | PIPE-001 | Implemented in PR #6 |
-| PIPE-003 | `ColumnPipeline`, public Spark Column behavior, dependency-level `withColumns` grouping, output and collision semantics, local Spark tests | PIPE-002 | Planned |
+| PIPE-002 | Shared immutable node model, function signature validation, graph construction, dependency resolution, cycle detection, pruning, and pure unit tests | PIPE-001 | Complete; merged to `main` at `1b99eea` |
+| PIPE-003 | `ColumnPipeline`, public Spark Column behavior, dependency-level `withColumns` grouping, output and collision semantics, local Spark tests | PIPE-002 | In progress; issue #7 |
 | PIPE-004 | `DataFramePipeline`, external inputs/default precedence, selected execution, object reuse, error chaining, local Spark tests | PIPE-002 | Planned |
 | PIPE-005 | Inspection, lineage, deterministic versioned JSON, Mermaid export, and composed-pipeline coverage | PIPE-003, PIPE-004 | Planned |
 | PIPE-006 | Examples, user docs, reproducible benchmarks, supported runtime matrix, clean wheel checks, and release evidence | PIPE-005 | Planned |
@@ -50,7 +50,9 @@ third-party graph engines.
 PIPE-002 documents the internal graph contract in
 [`graph-model.md`](graph-model.md). It uses `graphlib.TopologicalSorter` and
 keeps registered callables separate from execution; no Spark pipeline API is
-implemented by that task.
+implemented by that task. PIPE-003 adds the `ColumnPipeline` execution layer;
+the API and lazy-planning boundaries are documented in
+[`column-pipeline.md`](column-pipeline.md).
 
 The original README image remains excluded from the MIT license scope until
 source and rights are confirmed. No package release or tag is part of PIPE-001.

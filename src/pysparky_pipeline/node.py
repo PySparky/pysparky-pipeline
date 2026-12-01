@@ -38,6 +38,7 @@ class Node:
     external_inputs: tuple[str, ...]
     required_inputs: tuple[str, ...]
     optional_inputs: tuple[str, ...]
+    defaulted_parameters: tuple[str, ...]
 
     @classmethod
     def from_function(
@@ -93,6 +94,11 @@ class Node:
             for parameter in external_parameters
             if parameter.default is not inspect.Parameter.empty
         )
+        defaulted_parameters = tuple(
+            parameter.name
+            for parameter in parameters
+            if parameter.default is not inspect.Parameter.empty
+        )
 
         return cls(
             name=name,
@@ -102,4 +108,5 @@ class Node:
             external_inputs=external_inputs,
             required_inputs=required_inputs,
             optional_inputs=optional_inputs,
+            defaulted_parameters=defaulted_parameters,
         )

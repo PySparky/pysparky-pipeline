@@ -14,11 +14,13 @@ require decorators, or invoke registered functions.
 
 The graph inspects parameter names. A parameter whose name matches a registered
 node is a dependency on that node. Every other parameter is an external input.
-Required and defaulted external inputs are recorded separately. A registered
-node takes precedence over a parameter's Python default. The graph does not
-resolve runtime values or decide whether an external input exists in a Spark
-DataFrame; execution APIs will validate those values before running a selected
-subgraph.
+Required and defaulted external inputs are recorded separately, and all
+defaulted parameter names are retained even when they match registered nodes.
+A registered node takes precedence over a parameter's Python default. The
+graph does not resolve runtime values or decide whether an external input
+exists in a Spark DataFrame; execution APIs validate those values before
+running a selected subgraph. `ColumnPipeline` rejects defaults; a later
+`DataFramePipeline` may use them.
 
 Positional-or-keyword and keyword-only parameters are supported. Positional-only
 parameters, `*args`, and `**kwargs` are rejected when the graph is constructed.
