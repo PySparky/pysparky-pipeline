@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING, Any
 
 from pysparky_pipeline.errors import (
     ColumnConflictError,
+    DuplicateOutputError,
     InvalidNodeOutputError,
     InvalidSignatureError,
     MissingDependencyError,
@@ -126,7 +127,7 @@ class ColumnPipeline:
         if any(not isinstance(name, str) for name in output_names):
             raise TypeError("output names must be strings")
         if len(set(output_names)) != len(output_names):
-            raise ColumnConflictError("requested output names must be unique")
+            raise DuplicateOutputError("requested output names must be unique")
         return output_names
 
     def _validate_columns(

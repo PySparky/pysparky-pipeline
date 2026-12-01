@@ -8,4 +8,5 @@ All notable changes to PySparky Pipeline will be recorded here.
 - Add an immutable shared graph with signature validation, deterministic
   dependency levels, traversal, and output pruning.
 - Add `ColumnPipeline` with lazy `withColumns` generation and output pruning.
-- `DataFramePipeline` is still planned.
+- Add `DataFramePipeline` with selected execution, validated external inputs,
+  default handling, shared upstream object reuse, and chained node errors.

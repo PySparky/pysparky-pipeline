@@ -8,6 +8,8 @@ from pysparky_pipeline.errors import (
     CircularDependencyError,
     ColumnConflictError,
     DuplicateNodeError,
+    DuplicateOutputError,
+    InvalidExecutionInputError,
     InvalidNodeOutputError,
     InvalidSignatureError,
     MissingDependencyError,
@@ -24,7 +26,10 @@ __all__ = (
     "CircularDependencyError",
     "ColumnConflictError",
     "ColumnPipeline",
+    "DataFramePipeline",
     "DuplicateNodeError",
+    "DuplicateOutputError",
+    "InvalidExecutionInputError",
     "InvalidNodeOutputError",
     "InvalidSignatureError",
     "MissingDependencyError",
@@ -40,6 +45,10 @@ def __getattr__(name: str) -> Any:
         from pysparky_pipeline.column import ColumnPipeline
 
         return ColumnPipeline
+    if name == "DataFramePipeline":
+        from pysparky_pipeline.dataframe import DataFramePipeline
+
+        return DataFramePipeline
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 

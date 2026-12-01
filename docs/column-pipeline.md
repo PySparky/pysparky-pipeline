@@ -60,7 +60,8 @@ value that is not a PySpark `Column` raises `InvalidNodeOutputError`.
   plan.
 - A selected output may not replace a source column. Duplicate/ambiguous source
   names, derived names that collide under Spark's configured case resolver, and
-  duplicate requested outputs raise `ColumnConflictError`.
+  duplicate requested outputs raise `DuplicateOutputError`; column ambiguity
+  and collisions raise `ColumnConflictError`.
 - Unmatched parameters are required source columns. Missing names raise
   `MissingDependencyError` before any selected function runs.
 - Column parameters address top-level names. Nested-field references and

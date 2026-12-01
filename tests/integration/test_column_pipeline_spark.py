@@ -8,6 +8,7 @@ from pyspark.sql import functions as F
 from pysparky_pipeline import ColumnPipeline
 from pysparky_pipeline.errors import (
     ColumnConflictError,
+    DuplicateOutputError,
     InvalidNodeOutputError,
     MissingDependencyError,
     NodeExecutionError,
@@ -256,7 +257,7 @@ def test_duplicate_and_unknown_outputs_fail_before_node_calls(
 
     dataframe = spark.createDataFrame([(1,)], ["source"])
     pipeline = ColumnPipeline([derived])
-    with pytest.raises(ColumnConflictError, match="must be unique"):
+    with pytest.raises(DuplicateOutputError, match="must be unique"):
         pipeline.transform(dataframe, outputs=["derived", "derived"])
     with pytest.raises(UnknownOutputError, match="missing"):
         pipeline.transform(dataframe, outputs=["missing"])
