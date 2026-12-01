@@ -1,5 +1,16 @@
 Engineering Handoff: PySparky Pipeline
 
+Current maintainer reconciliation — 2026-12-01
+
+This handoff records the original design intent. The following confirmed
+ecosystem decisions supersede conflicting historical examples below: Python
+3.10 or newer; MIT for original PySparky code and documentation, subject to
+provenance; native mise and uv tooling; no mandatory runtime dependency; and
+PySpark available through an optional `spark` extra for local use. The package
+remains independent of other PySparky libraries. See
+`docs/implementation-plan.md` for the reconciled implementation sequence and
+current completion state.
+
 1. Project Overview
 
 Project name: PySparky Pipeline
@@ -96,14 +107,20 @@ Apache Spark determines how to compute it.
 
 4. Dependency Policy
 
-The only direct third-party runtime dependency should be PySpark.
+PySpark is the only direct third-party runtime dependency, and is optional for
+applications where Spark is provided by the host runtime. The base package has
+no mandatory runtime dependencies.
 
 [project]
 name = "pysparky-pipeline"
-requires-python = ">=3.9"
-dependencies = [
-    "pyspark>=3.3.0"
-]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+spark = ["pyspark==3.5.8"]
+
+The optional extra pins the tested local runtime during the package foundation
+phase. Widen it only after additional supported PySpark tuples pass CI.
 
 Prefer the following Python standard-library modules:
 
@@ -141,7 +158,7 @@ Initially target:
 * PySpark 3.3
 * PySpark 3.5
 * PySpark 4.x, subject to compatibility testing
-* Python 3.9 and later, using Python versions supported by the corresponding Spark release
+* Python 3.10 and later, using Python versions supported by the corresponding Spark release
 
 Avoid private JVM interfaces and undocumented PySpark internals.
 
@@ -726,7 +743,8 @@ Preserve original exceptions using Python exception chaining when adding node-sp
 pysparky-pipeline/
 ├── .github/
 │   └── workflows/
-│       └── ci.yml
+│       ├── package.yml
+│       └── release-validation.yml
 ├── src/
 │   └── pysparky_pipeline/
 │       ├── __init__.py
@@ -777,15 +795,16 @@ Use conventional Python tooling:
 * pytest for testing
 * Ruff for formatting and linting
 * pyproject.toml for project configuration
-* mise for optional development environment management
+* mise for pinned development runtimes and tools
 * GitHub Actions for continuous integration
 
-The project must remain usable without mise.
+End users do not need mise or uv; project dependencies and environments are
+managed natively with uv. mise installs pinned development tools.
 
-uv sync
-uv run pytest
-uv run ruff check .
-uv run ruff format --check .
+uv sync --locked
+uv run --no-sync pytest
+uv run --no-sync ruff check .
+uv run --no-sync ruff format --check .
 uv build
 
 Do not introduce custom development tooling when standard tools are sufficient.
