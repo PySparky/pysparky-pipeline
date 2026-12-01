@@ -25,8 +25,16 @@ class UnknownOutputError(UnknownNodeError):
     """Raised when a requested graph output is not registered."""
 
 
+class DuplicateOutputError(PipelineError):
+    """Raised when an output is requested more than once."""
+
+
 class MissingDependencyError(PipelineError):
-    """Raised when a required external input column is missing."""
+    """Raised when a required external input value or column is missing."""
+
+
+class InvalidExecutionInputError(PipelineError):
+    """Raised when execution inputs are invalid or shadow graph node names."""
 
 
 class InvalidNodeOutputError(PipelineError):
@@ -38,4 +46,4 @@ class ColumnConflictError(PipelineError):
 
 
 class NodeExecutionError(PipelineError):
-    """Raised when a node function fails while building its expression."""
+    """Raised when a node function fails during pipeline execution."""

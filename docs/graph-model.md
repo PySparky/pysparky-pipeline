@@ -1,9 +1,8 @@
 # Shared graph model
 
 `pysparky_pipeline.graph.DependencyGraph` is the Spark-independent graph layer
-used by the planned `ColumnPipeline` and `DataFramePipeline`. This implementation
-establishes dependency semantics; it does not execute functions or create Spark
-objects.
+used by `ColumnPipeline` and `DataFramePipeline`. It establishes dependency
+semantics without executing functions or creating Spark objects.
 
 ## Registration and parameters
 
@@ -19,8 +18,10 @@ defaulted parameter names are retained even when they match registered nodes.
 A registered node takes precedence over a parameter's Python default. The
 graph does not resolve runtime values or decide whether an external input
 exists in a Spark DataFrame; execution APIs validate those values before
-running a selected subgraph. `ColumnPipeline` rejects defaults; a later
-`DataFramePipeline` may use them.
+running a selected subgraph. `ColumnPipeline` rejects defaults.
+`DataFramePipeline` uses defaults for unresolved parameters when no explicit
+input is supplied, while registered dependencies take precedence over Python
+defaults.
 
 Positional-or-keyword and keyword-only parameters are supported. Positional-only
 parameters, `*args`, and `**kwargs` are rejected when the graph is constructed.
